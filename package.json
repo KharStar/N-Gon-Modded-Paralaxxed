@@ -1,0 +1,48 @@
+{
+  "name": "remix-ngon",
+  "private": true,
+  "version": "1.0.0",
+  "description": "n-gon 2D physics rogue-lite platformer shooter with hand-inked level renderers and multiplayer support.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "play": "tsx server.ts",
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "build:wasm": "cargo build --manifest-path rust-physics/Cargo.toml --target wasm32-unknown-unknown --release && node -e \"const fs=require('fs');fs.mkdirSync('wasm',{recursive:true});fs.copyFileSync('rust-physics/target/wasm32-unknown-unknown/release/ngon_physics.wasm','wasm/ngon_physics.wasm')\"",
+    "test:physics": "node tests/physics-parity.mjs",
+    "bench:js": "node benchmarks/baseline-matter.mjs",
+    "bench:wasm": "node benchmarks/wasm-physics.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.1.1",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "@types/express": "^4.17.21"
+  }
+}

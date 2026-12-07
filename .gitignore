@@ -1,0 +1,9 @@
+node_modules/
+rust-physics/target/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example

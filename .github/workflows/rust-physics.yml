@@ -1,0 +1,47 @@
+name: Rust physics
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust with the wasm target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache cargo build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-physics
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Native compile + the crate's own unit tests (free-fall, landing, compound sensors, ray queries).
+      - name: Rust unit tests
+        run: cargo test --manifest-path rust-physics/Cargo.toml
+
+      - name: Build wasm
+        run: npm run build:wasm
+
+      # Compares the Rust engine against Matter.js. Needs no npm install; the scripts only use node.
+      - name: Physics parity test
+        run: npm run test:physics
+
+      - name: Benchmark (Rust/WASM)
+        run: npm run bench:wasm
+
+      - name: Upload wasm
+        uses: actions/upload-artifact@v4
+        with:
+          name: ngon_physics.wasm
+          path: wasm/ngon_physics.wasm
